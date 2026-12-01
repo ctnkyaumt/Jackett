@@ -816,6 +816,7 @@ namespace Jackett.Updater
                 "Definitions/thehorrorcharnel.yml",
                 "Definitions/theleachzone.yml", // switch to *-API #11185
                 "Definitions/themoviecave.yml",
+                "Definitions/thenewheaven.yml",
                 "Definitions/thepiratedship.yml",
                 "Definitions/theparadiese.yml",
                 "Definitions/therebels-api.yml",
@@ -849,6 +850,7 @@ namespace Jackett.Updater
                 "Definitions/torrentavenue-api.yml", // renamed to torrenthaven #16892
                 "Definitions/torrentbomb.yml",
                 "Definitions/torrentcontrol.yml",
+                "Definitions/torrentcore.yml",
                 "Definitions/torrentcouch.yml",
                 "Definitions/torrentdb.yml",
                 "Definitions/torrentfactory.yml",

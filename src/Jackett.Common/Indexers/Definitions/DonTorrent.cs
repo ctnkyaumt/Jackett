@@ -31,7 +31,7 @@ namespace Jackett.Common.Indexers.Definitions
         public override string Name => "DonTorrent";
         public override string Description => "DonTorrent is a SPANISH Public tracker for MOVIES / TV / GENERAL";
         // in the event the redirect is inactive https://t.me/s/dontorrent should have the latest working domain
-        public override string SiteLink { get; protected set; } = "https://dontorrent.shopping/";
+        public override string SiteLink { get; protected set; } = "https://dontorrent.bargains/";
 
         /*
         public override string[] AlternativeSiteLinks => new[]
@@ -41,11 +41,6 @@ namespace Jackett.Common.Indexers.Definitions
         */
         public override string[] LegacySiteLinks => new[]
         {
-            "https://verdetorrent.com/",
-            "https://naranjatorrent.com/",
-            "https://todotorrents.org/",
-            "https://tomadivx.net/",
-            "https://seriesblanco.one/",
             "https://dontorrent.pink/",
             "https://dontorrent.reisen/",
             "https://dontorrent.racing/",
@@ -61,6 +56,7 @@ namespace Jackett.Common.Indexers.Definitions
             "https://dontorrent.channel/",
             "https://dontorrent.diy/",
             "https://dontorrent.tips/",
+            "https://dontorrent.shopping/",
         };
         public override string Language => "es-ES";
         public override string Type => "public";
@@ -276,8 +272,24 @@ namespace Jackett.Common.Indexers.Definitions
 
                     var result = await RequestWithCookiesAsync(url: SiteLink + "buscar", method: RequestType.POST, referer: SiteLink, data: formData);
 
+                    // the site answers 503 ("estamos saturados") when searches come too fast: wait and retry once
+                    if (result.Status == HttpStatusCode.ServiceUnavailable)
+                    {
+                        await Task.Delay(TimeSpan.FromSeconds(3));
+                        result = await RequestWithCookiesAsync(url: SiteLink + "buscar", method: RequestType.POST, referer: SiteLink, data: formData);
+                    }
+
                     if (result.Status != HttpStatusCode.OK)
+                    {
+                        // keep the releases already parsed from the previous pages
+                        if (page > 1)
+                        {
+                            logger.Warn($"{Name}: search page {page} returned {result.Status}, returning partial results");
+                            break;
+                        }
+
                         throw new ExceptionWithConfigData(result.ContentString, configData);
+                    }
 
                     try
                     {
@@ -416,7 +428,14 @@ namespace Jackett.Common.Indexers.Definitions
 
             }
 
-            var info = doc.QuerySelectorAll("div.descargar > div.card > div.card-body")[0];
+            // descendant combinator: the site now wraps the card in div.ficha-principal
+            var info = doc.QuerySelector("div.descargar div.card > div.card-body");
+            if (info == null)
+            {
+                // skip this release instead of aborting the whole search
+                logger.Warn($"{Name}: unable to parse details page {link}");
+                return;
+            }
 
             var downloadBtn = info.QuerySelector("a.protected-download") ?? info.QuerySelector("div.text-center a");
 
@@ -460,7 +479,7 @@ namespace Jackett.Common.Indexers.Definitions
             var searchResultParser = new HtmlParser();
             using var doc = await searchResultParser.ParseDocumentAsync(result.ContentString);
 
-            var data = doc.QuerySelectorAll("div.descargar > div.card > div.card-body > div.d-inline-block > table.table > tbody > tr");
+            var data = doc.QuerySelectorAll("div.descargar div.card > div.card-body > div.d-inline-block > table.table > tbody > tr");
 
             foreach (var row in data)
             {
