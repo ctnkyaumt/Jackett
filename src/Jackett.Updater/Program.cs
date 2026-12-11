@@ -322,7 +322,6 @@ namespace Jackett.Updater
                 "Definitions/bitstream.yml",
                 "Definitions/bittorrentam.yml",
                 "Definitions/blubits.yml",
-                "Definitions/bluebird.yml",
                 "Definitions/bluesbrothers.yml",
                 "Definitions/blutopia.yml", // switch to *-API #8682
                 "Definitions/bolly-api.yml",
@@ -606,6 +605,7 @@ namespace Jackett.Updater
                 "Definitions/mediamaatjes.yml",
                 "Definitions/megabliz.yml",
                 "Definitions/megamixtracker.yml",
+                "Definitions/memphis.yml",
                 "Definitions/mendigosdaweb.yml",
                 "Definitions/metal-iplay-ro.yml", // renamed to romanianmetaltorrents
                 "Definitions/metalwrks.yml",
