@@ -38,6 +38,7 @@ caps:
     - {id: 56, cat: PC/ISO, desc: "Austrumi"}
     - {id: 2012, cat: PC/ISO, desc: "AV Linux"}
     - {id: 51, cat: PC/ISO, desc: "AxOS"}
+    - {id: 62, cat: PC/ISO, desc: "B1ackOS"}
     - {id: 1231, cat: PC/ISO, desc: "Backbox"}
     - {id: 2219, cat: PC/ISO, desc: "BackSlash Linux"}
     - {id: 43, cat: PC/ISO, desc: "Basalt Linux"}
@@ -184,6 +185,7 @@ caps:
     - {id: 2191, cat: PC/ISO, desc: "Live Raizo"}
     - {id: 316, cat: PC/ISO, desc: "Livecd"}
     - {id: 1218, cat: PC/ISO, desc: "Lubuntu"}
+    - {id: 61, cat: PC/ISO, desc: "Lunar Linux"}
     - {id: 2068, cat: PC/ISO, desc: "LXLE"}
     - {id: 41, cat: PC/ISO, desc: "Lyra OS"}
     - {id: 2296, cat: PC/ISO, desc: "Mabox Linux"}
