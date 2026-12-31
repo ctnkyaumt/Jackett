@@ -177,7 +177,7 @@ search:
         50%: 0.5
         75%: 0.25
         100%: 0 # freeleech
-        "*": 0 # catch errors
+        "*": 1 # catch errors
     downloadvolumefactor:
       text: "{{ if .Result._featured }}0{{ else }}{{ .Result.downloadvolumefactor_freeleech }}{{ end }}"
     uploadvolumefactor_double_upload:
@@ -193,4 +193,4 @@ search:
     minimumseedtime:
       # 3 days (as seconds = 3 x 24 x 60 x 60)
       text: 259200
-# json BitPorn 0.9.809 (42cff3d) (based on UNIT3D 9.2.0)
+# json BitPorn 0.9.917 (893b7f0) (based on UNIT3D 9.2.0)

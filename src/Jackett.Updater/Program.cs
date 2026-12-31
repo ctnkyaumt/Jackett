@@ -241,6 +241,7 @@ namespace Jackett.Updater
             // delete old files
             var oldFiles = new string[] {
                 "Definitions/01torrent.yml",
+                "Definitions/0dayfiles-api.yml",
                 "Definitions/24rolika.yml",
                 "Definitions/2fast4you.yml",
                 "Definitions/2xfree.yml",
@@ -283,6 +284,7 @@ namespace Jackett.Updater
                 "Definitions/anitoons.yml",
                 "Definitions/aox.yml",
                 "Definitions/apollo.yml", // migrated to C# gazelle base tracker
+                "Definitions/arabscene.yml",
                 "Definitions/arabtorrents-com.yml",
                 "Definitions/archetorrent.yml",
                 "Definitions/arenabg.yml",
@@ -356,6 +358,7 @@ namespace Jackett.Updater
                 "Definitions/cartoonchaos.yml",
                 "Definitions/casatorrent.yml", // renamed to teamctgame
                 "Definitions/casstudiotv.yml",
+                "Definitions/cathoderaytube.yml",
                 "Definitions/ccfbits.yml",
                 "Definitions/cdfile.yml",
                 "Definitions/centraltorrent.yml",
@@ -442,6 +445,8 @@ namespace Jackett.Updater
                 "Definitions/extremetorrents.yml",
                 "Definitions/extremlymtorrents.yml",
                 "Definitions/exttorrents.yml",
+                "Definitions/eztv.yml",
+                "Definitions/eztvl.yml",
                 "Definitions/f1carreras-api.yml",
                 "Definitions/f1gp.yml", // renamed to Sportz247
                 "Definitions/falkonvisionteam.yml",
@@ -497,6 +502,7 @@ namespace Jackett.Updater
                 "Definitions/hachede.yml",
                 "Definitions/hamsterstudio.yml",
                 "Definitions/haresclub.yml",
+                "Definitions/hd-unit3d-api.yml",
                 "Definitions/hd4fans.yml",
                 "Definitions/hd4free.yml",
                 "Definitions/hdai.yml",
@@ -614,6 +620,7 @@ namespace Jackett.Updater
                 "Definitions/megamixtracker.yml",
                 "Definitions/memphis.yml",
                 "Definitions/mendigosdaweb.yml",
+                "Definitions/mesevilag.yml",
                 "Definitions/metal-iplay-ro.yml", // renamed to romanianmetaltorrents
                 "Definitions/metalwrks.yml",
                 "Definitions/microbit.yml",
@@ -985,7 +992,8 @@ namespace Jackett.Updater
                 "Definitions/zetorrents.yml", // renamed to world-torrent #7574
                 "Definitions/zktorrent.yml",
                 "Definitions/zomb.yml",
-                "Definitions/zooqle.yml"
+                "Definitions/zooqle.yml",
+                "Definitions/zrpt.yml"
             };
 
             foreach (var oldFile in oldFiles)
